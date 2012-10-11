@@ -12,4 +12,4 @@ Copy the war generated in grobid-service/target in the deployment directory of y
 
 # Test grobid
 The welcome page is: 
-> http://localhost:8080/grobid-service/grobid
+> http://localhost:8080/grobid-service
