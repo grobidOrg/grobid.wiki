@@ -10,6 +10,7 @@ In the main directory:
 # Lauch the server
 Go in grobid-service directory:
 > cd grobid-service
+
 Run the following comand:
 > mvn jetty:run-war
 
