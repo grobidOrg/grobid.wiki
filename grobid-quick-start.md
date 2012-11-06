@@ -7,9 +7,12 @@ or download directly the zip file:
 In the main directory:
 > mvn clean install
 
-# Deploy grobid
-Copy the war generated in grobid-service/target in the deployment directory of your server (i.e: webapps for tomcat)
+# Lauch the server
+Go in grobid-service directory:
+> cd grobid-service
+Run the following comand:
+> mvn jetty:run-war
 
 # Test grobid
 The welcome page is: 
-> http://localhost:8080/grobid-service
+> http://localhost:8080
