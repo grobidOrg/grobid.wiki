@@ -11,6 +11,8 @@ When generating the new model, some segmentation of data has to be done (i.e: 80
 Run the following maven command to execute both training and evaluation: 
 > mvn generate-resources -P`<maven goal. I.E: train_name_header>` -e.
 
+The goal names, are set in the file grobid-trainer/pom.xml
+
 ### Second one
 Go in grobid-trainer/target and run the class TrainerRunner:
 
