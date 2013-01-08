@@ -1,0 +1,1 @@
+![Design](https://github.com/grobid/grobid/blob/master/grobid-core/doc/Annotations/ActivityDiagram.png)
