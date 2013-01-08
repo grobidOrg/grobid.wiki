@@ -20,10 +20,7 @@ Train (genarate the new model):
 Evaluate:
 > java -Xmx1024m -jar grobid-trainer-`<current version>`.one-jar.jar 1 <name of the model> -gH /path/to/grobid-home
 
-
-
-
-
+***
 
 The models are the following:
 * affiliation
