@@ -12,6 +12,7 @@ When generating the new model, some segmentation of data has to be done (i.e: 80
 * Second one: Go in grobid-trainer/target and run the class TrainerRunner:
 Train (genarate the new model):
 > java -Xmx1024m -jar grobid-trainer-`<current version>`.one-jar.jar 0 <name of the model> -gH /path/to/grobid-home
+
 Evaluate:
 > java -Xmx1024m -jar grobid-trainer-`<current version>`.one-jar.jar 0 <name of the model> -gH /path/to/grobid-home
 
