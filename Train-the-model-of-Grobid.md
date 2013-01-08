@@ -15,7 +15,7 @@ Train (genarate the new model):
 > java -Xmx1024m -jar grobid-trainer-`<current version>`.one-jar.jar 0 <name of the model> -gH /path/to/grobid-home
 
 Evaluate:
-> java -Xmx1024m -jar grobid-trainer-`<current version>`.one-jar.jar 0 <name of the model> -gH /path/to/grobid-home
+> java -Xmx1024m -jar grobid-trainer-`<current version>`.one-jar.jar 1 <name of the model> -gH /path/to/grobid-home
 
 Several runs with different files to evaluate can be made to have a better evaluation.
 The new generated model is saved directly under grobid-home and replace the previous one.
