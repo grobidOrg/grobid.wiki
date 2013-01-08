@@ -10,6 +10,7 @@ When generating the new model, some segmentation of data has to be done (i.e: 80
 * First one: run the following maven command to execute both training and evaluation:  mvn generate-resources -P<maven goal. I.E: train_name_header> -e.
 
 * Second one: Go in grobid-trainer/target and run the class TrainerRunner:
+
 Train (genarate the new model):
 > java -Xmx1024m -jar grobid-trainer-`<current version>`.one-jar.jar 0 <name of the model> -gH /path/to/grobid-home
 
