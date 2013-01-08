@@ -8,7 +8,8 @@ When generating the new model, some segmentation of data has to be done (i.e: 80
 
 2 different ways are possible to generate the new model and run the evaluation:
 ### First one
-Run the following maven command to execute both training and evaluation:  mvn generate-resources -P`<maven goal. I.E: train_name_header>` -e.
+Run the following maven command to execute both training and evaluation: 
+> mvn generate-resources -P`<maven goal. I.E: train_name_header>` -e.
 
 ### Second one
 Go in grobid-trainer/target and run the class TrainerRunner:
