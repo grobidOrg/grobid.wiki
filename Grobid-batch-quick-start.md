@@ -14,7 +14,6 @@ The available commands to execute are the following ones:
 ## processHeader
 Will process the header of pdf files. The needed parameters for that command are:
 * -gH: path to grobid-home directory
-* -gP: path to grobid.properties
 * -dIn: path to the directory of input pdf files
 * -dOut: path to the output directory
 
@@ -27,7 +26,6 @@ The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 ## processFullText
 Will process the full text of pdf files. The needed parameters for that command are:
 * -gH: path to grobid-home directory
-* -gP: path to grobid.properties
 * -dIn: path to the directory of input pdf files
 * -dOut: path to the output directory
 
@@ -40,7 +38,6 @@ The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 ## processDate
 Will process extract and format the date given in input. The needed parameters for that command are:
 * -gH: path to grobid-home directory
-* -gP: path to grobid.properties
 * -s: the input date to format
 
 Exemple:
@@ -52,7 +49,6 @@ The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 ## processAuthorsHeader
 Will process extract and format the authors given in input. The needed parameters for that command are:
 * -gH: path to grobid-home directory
-* -gP: path to grobid.properties
 * -s: the input
 
 Exemple:
@@ -64,7 +60,6 @@ The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 ## processAuthorsCitation
 Will process extract and format the authors given in input. The needed parameters for that command are:
 * -gH: path to grobid-home directory
-* -gP: path to grobid.properties
 * -s: the input
 
 Exemple:
@@ -76,7 +71,6 @@ The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 ## processAffiliation
 Will process extract and format the affiliation given in input. The needed parameters for that command are:
 * -gH: path to grobid-home directory
-* -gP: path to grobid.properties
 * -s: the input
 
 Exemple:
@@ -88,7 +82,6 @@ The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 ## processRawReference
 Will process extract and format the raw reference given in input. The needed parameters for that command are:
 * -gH: path to grobid-home directory
-* -gP: path to grobid.properties
 * -s: the input
 
 Exemple:
@@ -100,7 +93,6 @@ The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 ## createTrainingHeader
 Will generate some training for header data. The needed parameters for that command are:
 * -gH: path to grobid-home directory
-* -gP: path to grobid.properties
 * -dIn: path to the directory of input pdf files
 * -dOut: path to save the trained data
 
@@ -113,7 +105,6 @@ The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 ## createTrainingFulltext
 Will generate some training for full text data. The needed parameters for that command are:
 * -gH: path to grobid-home directory
-* -gP: path to grobid.properties
 * -dIn: path to the directory of input pdf files
 * -dOut: path to save the trained data
 
@@ -125,7 +116,6 @@ The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 ## createTrainingPatentcitations
 Will generate some training for patent citation data. The needed parameters for that command are:
 * -gH: path to grobid-home directory
-* -gP: path to grobid.properties
 * -dIn: path to the directory of input pdf files
 * -dOut: path to save the trained data
 
