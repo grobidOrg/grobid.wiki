@@ -1,4 +1,4 @@
-To generate some training datas from some input pdf, the batch grobid-core-`<current version>`.one-jar.jar can be used: [Grobid batch](https://github.com/grobid/grobid/wiki/Grobid-batch-quick-start) (createTrainingHeader, createTrainingFulltext, createTrainingPatentcitations).
+To generate training data from input pdf, the batch grobid-core-`<current version>`.one-jar.jar can be used: [Grobid batch](https://github.com/grobid/grobid/wiki/Grobid-batch-quick-start) (createTrainingHeader, createTrainingFulltext, createTrainingPatentcitations).
 
 For each pdf in input directory GROBID generates 1 header file (`*.header`)  and a collection (one per model used) of TEI files (`*.tei.xml`). Each model has separate training data, and thus uses separate files. So we have one file for header (`*.header.tei.xml`), one for names, one for dates, etc...
 
