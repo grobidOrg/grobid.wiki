@@ -1,0 +1,71 @@
+The RESTful API provides a simple and efficient way to use Grobid. As an alternative, the present page explains how to embed Grobid directly in your Java application. 
+
+## Build the project
+In the main directory:
+
+> mvn clean install
+
+This will create two jar files: grobid-core-`<current version>`.one-jar.jar and grobid-core-`<current version>`.jar
+
+## Building with maven
+
+When using maven, you need to include in your pom file the path to the Grobid jar file, for instance as follow (replace `0.2.8` by the valid `<current version>`):
+
+	<dependency>
+	    <groupId>org.grobid.core</groupId>
+	    <artifactId>grobid</artifactId>
+	    <version>0.2.8</version>
+	    <scope>system</scope>
+	    <systemPath>${project.basedir}/lib/grobid-core-0.2.8.jar</systemPath>
+	</dependency>
+
+## Building with ant
+
+If you are using __ant__ to build your project, you need to use the one-jar file: grobid-core-`<current version>`.one-jar.jar
+	
+The one-jar contains all the required library dependencies. 
+
+## API call
+
+When using Grobid, you have to initiate a context with the path to the Grobid resources, the following class give an example of usage:
+
+	try {
+			String pGrobidHome = "/Users/lopez/grobid/grobid-home";
+			String pGrobidProperties = "/Users/lopez/grobid/grobid-home/config/grobid.properties";
+
+			MockContext.setInitialContext(pGrobidHome, pGrobidProperties);		
+			GrobidProperties.getInstance();
+
+			System.out.println(">>>>>>>> GROBID_HOME="+GrobidProperties.get_GROBID_HOME_PATH());
+
+			engine = GrobidFactory.getInstance().createEngine();
+
+			// Biblio object for the result
+			BiblioItem resHeader = new BiblioItem();
+			tei = engine.processHeader(pdfPath, false, resHeader);
+		} 
+		catch (Exception e) {
+			// If an exception is generated, print a stack trace
+			e.printStackTrace();
+		} 
+		finally {
+			try {
+				MockContext.destroyInitialContext();
+			} 
+			catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
+
+The context paths (pGrobidHome and pGrobidProperties) can be set by a property file, or for a web application by a web.xml file (see for instance grobid-service).
+
+<!---
+## Skeleton project example
+
+In the following archive, you can find a toy example project integrating Grobid in a third party Java project using maven. 
+-->
+
+## Java main API
+
+The javadoc of the Grobid project is available [here](http://grobid.github.io/).
+All the main methods of the Grobid Java API are currently accessible via the single class [org.grobid.core.engines.Engine](http://grobid.github.io/grobid-core/org/grobid/core/engines/Engine.html). The various test files under grobid-core/src/test/java/org/grobid/core/test illustrate how to use the Grobid API.

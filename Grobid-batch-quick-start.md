@@ -1,17 +1,26 @@
-# Build the project
+-
+## Download grobid from github
+Clone source code from github:
+> git clone https://github.com/grobid/grobid.git
+
+Or download directly the zip file:
+> https://github.com/grobid/grobid/zipball/master
+
+## Build the project
 In the main directory:
 > mvn clean install
 
-# Lauch the batch
+## Lauch the batch
 Go in grobid-core directory:
 > cd grobid-core
 
 Launch the batch. The following command display the help:
 > java -jar grobid-core-`<current version>`.one-jar.jar -h
 
+The available batch commands are listed bellow. For all the commands, -Xmx1024m is used to set the JVM memory to avoid OutOfMemoryException given into the current size of the Grobid models.
 
-The available commands to execute are the following ones:
-## processHeader
+
+### processHeader
 Will process the header of pdf files. The needed parameters for that command are:
 * -gH: path to grobid-home directory
 * -dIn: path to the directory of input pdf files
@@ -20,10 +29,8 @@ Will process the header of pdf files. The needed parameters for that command are
 Exemple:
 > java -Xmx1024m -jar grobid-core-0.2.6.one-jar.jar -gH /path/to/Grobid/grobid/grobid-home -gP /path/to/Grobid/grobid-home/config/grobid.properties -dIn /path/to/input/directory -dOut /path/to/output/directory -exe createTrainingHeader 
 
-The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 
-
-## processFullText
+### processFullText
 Will process the full text of pdf files. The needed parameters for that command are:
 * -gH: path to grobid-home directory
 * -dIn: path to the directory of input pdf files
@@ -32,10 +39,8 @@ Will process the full text of pdf files. The needed parameters for that command 
 Exemple:
 > java -Xmx1024m -jar grobid-core-0.2.6.one-jar.jar -gH /path/to/Grobid/grobid/grobid-home -gP /path/to/Grobid/grobid-home/config/grobid.properties -dIn /path/to/input/directory -dOut /path/to/output/directory -exe processFullText 
 
-The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 
-
-## processDate
+### processDate
 Will process extract and format the date given in input. The needed parameters for that command are:
 * -gH: path to grobid-home directory
 * -s: the input date to format
@@ -43,10 +48,8 @@ Will process extract and format the date given in input. The needed parameters f
 Exemple:
 > java -Xmx1024m -jar grobid-core-0.2.6.one-jar.jar -gH /path/to/Grobid/grobid/grobid-home -gP /path/to/Grobid/grobid-home/config/grobid.properties -exe processDate -s "some date to extract and format"
 
-The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 
-
-## processAuthorsHeader
+### processAuthorsHeader
 Will process extract and format the authors given in input. The needed parameters for that command are:
 * -gH: path to grobid-home directory
 * -s: the input
@@ -54,10 +57,8 @@ Will process extract and format the authors given in input. The needed parameter
 Exemple:
 > java -Xmx1024m -jar grobid-core-0.2.6.one-jar.jar -gH /path/to/Grobid/grobid/grobid-home -gP /path/to/Grobid/grobid-home/config/grobid.properties -exe processAuthorsHeader -s "some authors"
 
-The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 
-
-## processAuthorsCitation
+### processAuthorsCitation
 Will process extract and format the authors given in input. The needed parameters for that command are:
 * -gH: path to grobid-home directory
 * -s: the input
@@ -65,10 +66,8 @@ Will process extract and format the authors given in input. The needed parameter
 Exemple:
 > java -Xmx1024m -jar grobid-core-0.2.6.one-jar.jar -gH /path/to/Grobid/grobid/grobid-home -gP /path/to/Grobid/grobid-home/config/grobid.properties -exe processAuthorsCitation -s "some authors"
 
-The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 
-
-## processAffiliation
+### processAffiliation
 Will process extract and format the affiliation given in input. The needed parameters for that command are:
 * -gH: path to grobid-home directory
 * -s: the input
@@ -76,10 +75,8 @@ Will process extract and format the affiliation given in input. The needed param
 Exemple:
 > java -Xmx1024m -jar grobid-core-0.2.6.one-jar.jar -gH /path/to/Grobid/grobid/grobid-home -gP /path/to/Grobid/grobid-home/config/grobid.properties -exe processAffiliation -s "some affiliation"
 
-The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 
-
-## processRawReference
+### processRawReference
 Will process extract and format the raw reference given in input. The needed parameters for that command are:
 * -gH: path to grobid-home directory
 * -s: the input
@@ -87,10 +84,8 @@ Will process extract and format the raw reference given in input. The needed par
 Exemple:
 > java -Xmx1024m -jar grobid-core-0.2.6.one-jar.jar -gH /path/to/Grobid/grobid/grobid-home -gP /path/to/Grobid/grobid-home/config/grobid.properties -exe processRawReference -s "some affiliation"
 
-The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 
-
-## createTrainingHeader
+### createTrainingHeader
 Will generate some training for header data. The needed parameters for that command are:
 * -gH: path to grobid-home directory
 * -dIn: path to the directory of input pdf files
@@ -99,10 +94,8 @@ Will generate some training for header data. The needed parameters for that comm
 Exemple:
 > java -Xmx1024m -jar grobid-core-0.2.6.one-jar.jar -gH /path/to/Grobid/grobid/grobid-home -gP /path/to/Grobid/grobid-home/config/grobid.properties -dIn /path/to/input/directory -dOut /path/to/output/directory -exe createTrainingHeader
 
-The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 
-
-## createTrainingFulltext
+### createTrainingFulltext
 Will generate some training for full text data. The needed parameters for that command are:
 * -gH: path to grobid-home directory
 * -dIn: path to the directory of input pdf files
@@ -111,9 +104,8 @@ Will generate some training for full text data. The needed parameters for that c
 Exemple:
 > java -Xmx1024m -jar grobid-core-0.2.6.one-jar.jar -gH /path/to/Grobid/grobid/grobid-home -gP /path/to/Grobid/grobid-home/config/grobid.properties -dIn /path/to/input/directory -dOut /path/to/output/directory -exe createTrainingFulltext
 
-The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 
-## createTrainingPatentcitations
+### createTrainingPatentcitations
 Will generate some training for patent citation data. The needed parameters for that command are:
 * -gH: path to grobid-home directory
 * -dIn: path to the directory of input pdf files
@@ -122,5 +114,4 @@ Will generate some training for patent citation data. The needed parameters for 
 Exemple:
 > java -Xmx1024m -jar grobid-core-0.2.6.one-jar.jar -gH /path/to/Grobid/grobid/grobid-home -gP /path/to/Grobid/grobid-home/config/grobid.properties -dIn /path/to/input/directory -dOut /path/to/output/directory -exe createTrainingPatentcitations
 
-The -Xmx1024m is used to set the JVM memory and avoid OutOfMemoryException.
 

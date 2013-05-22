@@ -1,22 +1,22 @@
 -
-# Download grobid from github
+## Download grobid from github
 Clone source code from github:
 > git clone https://github.com/grobid/grobid.git
 
 Or download directly the zip file:
 > https://github.com/grobid/grobid/zipball/master
 
-# Build the project
+## Build the project
 In the main directory:
 > mvn clean install
 
-# Lauch the server
+## Lauch the server
 Go in grobid-service directory:
 > cd grobid-service
 
 Run the following comand:
 > mvn jetty:run-war
 
-# Test grobid
+## Test grobid
 The welcome page is: 
 > http://localhost:8080
