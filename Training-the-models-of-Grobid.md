@@ -56,4 +56,5 @@ For each pdf in input directory GROBID generates 1 header file (`*.header`)  and
 
 If you wish to maintain the training corpus as gold standard, these automatically generated data have to be checked and corrected manually before being moved to the training/evaluation folder of the corresponding model. 
 
+
 	
