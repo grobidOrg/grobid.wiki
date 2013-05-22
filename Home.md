@@ -4,10 +4,10 @@ Welcome to the grobid wiki!
 
 * [Grobid batch quick start](https://github.com/grobid/grobid/wiki/Grobid-batch-quick-start)
 
-* [Using Grobid library in third party Java applications](https://github.com/grobid/grobid/wiki/Grobid-java)
+* [Using Grobid library in third party Java applications](https://github.com/grobid/grobid/wiki/Grobid-java-library)
 
-* [Training the different models of Grobid](https://github.com/grobid/grobid/wiki/Train-the-model-of-Grobid)
-
-* [Javadoc](http://grobid.github.com/)
+* [Training the different models of Grobid](https://github.com/grobid/grobid/wiki/Training-the-models-of-Grobid)
 
 * [References](https://github.com/grobid/grobid/wiki/References)
+
+* [Javadoc](http://grobid.github.com/)
