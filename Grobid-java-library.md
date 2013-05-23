@@ -59,11 +59,10 @@ When using Grobid, you have to initiate a context with the path to the Grobid re
 
 The context paths (pGrobidHome and pGrobidProperties) can be set by a property file, or for a web application by a web.xml file (see for instance grobid-service).
 
-<!---
 ## Skeleton project example
 
-In the following archive, you can find a toy example project integrating Grobid in a third party Java project using maven. 
--->
+In the following archive, you can find a toy example project integrating Grobid in a third party Java project using maven: [grobid-test](https://raw.github.com/kermitt2/grobid.github.com/master/grobid-test.zip). 
+
 
 ## Java main API
 
