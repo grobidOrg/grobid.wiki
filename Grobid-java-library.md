@@ -63,6 +63,19 @@ The context paths (pGrobidHome and pGrobidProperties) can be set by a property f
 
 In the following archive, you can find a toy example project integrating Grobid in a third party Java project using maven: [grobid-test](https://raw.github.com/kermitt2/grobid.github.com/master/grobid-test.zip). 
 
+Create the grobid-core jar library
+
+> cd grobid-core
+
+> mvn clean install
+
+Copy the Grobid jar library under grobid-test/lib
+
+> copy target/grobid-core-`<current version>`.jar `path_to_grobid_test`/grobid-test/lib
+
+Then test the toy project:
+
+> mvn test
 
 ## Java main API
 
