@@ -19,3 +19,5 @@ The service can work following two modes:
 ## Services
 
 Grobid REST services are documented in the following document: [grobid-service/src/main/doc/grobid-service_manual.pdf](https://raw.github.com/grobid/grobid/master/grobid-service/src/main/doc/grobid-service_manual.pdf)
+
+Note: the default password for the administration console is `admin`. For security, the password is saved as SHA1 hash in the file `grobid-home/config/grobid_service.properties` with the property name `org.grobid.service.admin.pw`. To change the password, you can replace this property value by the SHA1 hash generated for your new password of choice, using for instance the corresponding Grobid REST service (`/sha1?sha1=input_string`).
