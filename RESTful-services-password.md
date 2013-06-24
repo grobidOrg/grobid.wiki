@@ -10,6 +10,6 @@ with the property name:
 
 > org.grobid.service.admin.pw
 
-To change the password, you can replace this property value by the SHA1 hash generated for your new password of choice. To generate the SHA1 from any "input_string", you can use the corresponding Grobid REST service available at:
+To change the password, you can replace this property value by the SHA1 hash generated for your new password of choice. To generate the SHA1 from any "`<input_string>`", you can use the corresponding Grobid REST service available at:
 
 > http://localhost:8080/sha1?sha1=`<input_string>`
