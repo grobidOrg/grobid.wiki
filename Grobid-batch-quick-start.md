@@ -37,7 +37,7 @@ Will process the header of pdf files. The needed parameters for that command are
 * -dOut: path to the output directory
 
 Exemple:
-> java -Xmx1024m -jar grobid-core-0.2.6.one-jar.jar -gH /path/to/Grobid/grobid/grobid-home -gP /path/to/Grobid/grobid-home/config/grobid.properties -dIn /path/to/input/directory -dOut /path/to/output/directory -exe createTrainingHeader 
+> java -Xmx1024m -jar grobid-core-0.2.6.one-jar.jar -gH /path/to/Grobid/grobid/grobid-home -gP /path/to/Grobid/grobid-home/config/grobid.properties -dIn /path/to/input/directory -dOut /path/to/output/directory -exe processHeader 
 
 
 ### processFullText
