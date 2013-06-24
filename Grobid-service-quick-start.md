@@ -6,6 +6,12 @@ Clone source code from github:
 Or download directly the zip file:
 > https://github.com/grobid/grobid/zipball/master
 
+## Set the training dataset for grobid-home
+Create a link to the provided dataset:
+> cd grobid-home/ && ln -s ../grobid-trainer/resources/dataset/
+Or copy the dataset sub-directory:
+> cd grobid-home/ && cp -r ../grobid-trainer/resources/dataset/ .
+
 ## Build the project
 In the main directory:
 > mvn clean install
