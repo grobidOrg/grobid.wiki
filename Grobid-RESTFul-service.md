@@ -22,4 +22,4 @@ Grobid REST services are documented in the following document: [grobid-service/s
 
 ## Administration / Password
 
-A password is required to access the administration page. To learn which is the default password and how to configure it [see here](https://github.com/kermitt2/grobid/wiki/RESTful-password)
+A password is required to access the administration page. To learn which is the default password and how to configure it [see here](https://github.com/kermitt2/grobid/wiki/RESTful-services-password)
