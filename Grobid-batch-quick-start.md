@@ -20,6 +20,7 @@ In the main directory:
 ## Launch the batch
 Go in grobid-core directory:
 > cd grobid-core/
+
 Go in the directory where the jar have been compiled:
 > cd target/
 
