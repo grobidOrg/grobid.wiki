@@ -17,9 +17,11 @@ Or copy the dataset sub-directory:
 In the main directory:
 > mvn clean install
 
-## Lauch the batch
+## Launch the batch
 Go in grobid-core directory:
-> cd grobid-core
+> cd grobid-core/
+Go in the directory where the jar have been compiled:
+> cd target/
 
 Launch the batch. The following command display the help:
 > java -jar grobid-core-`<current version>`.one-jar.jar -h
