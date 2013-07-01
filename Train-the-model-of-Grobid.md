@@ -7,6 +7,7 @@ These data have to be checked and corrected if needed before going further.
 When generating the new model, some segmentation of data has to be done (i.e: 80%-20%) between input file to train or evaluate. Data for training have to be copied under `grobid-trainer/resources/dataset/header/corpus/<tei or headers given extension>`, and data for evaluation under `grobid-trainer/resources/dataset/header/evaluation/<tei or headers given extension>`.
 
 2 different ways are possible to generate the new model and run the evaluation:
+
 ### First one
 Run the following maven command to execute both training and evaluation: 
 > mvn generate-resources -P`<maven goal. I.E: train_name_header>` -e.
