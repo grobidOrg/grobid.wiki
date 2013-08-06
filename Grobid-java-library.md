@@ -29,7 +29,15 @@ The one-jar contains all the required library dependencies.
 
 When using Grobid, you have to initiate a context with the path to the Grobid resources, the following class give an example of usage:
 
+        import org.grobid.core.*;
+        import org.grobid.core.data.*;
+        import org.grobid.core.factory.*;
+        import org.grobid.core.mock.*;
+        import org.grobid.core.utilities.*;
+        import org.grobid.core.engines.Engine;
+        ...
         String pdfPath = "mypdffile.pdf";
+        ...
 	try {
 			String pGrobidHome = "/Users/lopez/grobid/grobid-home";
 			String pGrobidProperties = "/Users/lopez/grobid/grobid-home/config/grobid.properties";
