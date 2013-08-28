@@ -4,6 +4,10 @@ Automatic Extraction and Resolution of Bibliographical References in Patent Docu
 
 GROBID: Combining Automatic Bibliographic Data Recognition and Term Extraction for Scholarship Publications. P. Lopez. Proceedings of the 13th European Conference on Digital Library (ECDL), Corfu, Greece, 2009.
 
+## Presentations on Grobid
+
+[GROBID in 20 slides](<https://github.com/grobid/wiki/GROBID.pdf).
+
 ## Project reference
 
 You can simply refer to the github project:
