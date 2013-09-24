@@ -18,7 +18,7 @@ The service can work following two modes:
 
 ## Services
 
-Grobid REST services are documented in the following document: [grobid-service/src/main/doc/grobid-service_manual.pdf](https://raw.github.com/grobid/grobid/master/grobid-service/src/main/doc/grobid-service_manual.pdf)
+Grobid REST services are documented in the following document: [grobid-service/src/main/doc/grobid-service_manual.pdf](https://github.com/kermitt2/grobid/blob/master/grobid-service/src/main/doc/grobid-service-manual.pdf)
 
 ## Administration / Password
 
