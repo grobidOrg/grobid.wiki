@@ -77,6 +77,11 @@ Copy the Grobid jar library under grobid-test/lib
 
 > copy target/grobid-core-`<current version>`.jar `path_to_grobid_test`/grobid-test/lib
 
+The paths to __grobid-home__ and to the property __grobid.properties__file must be changed in the file grobid-test/src/main/java/org/grobidTest/MyGrobid.java according to your installation: 
+
+		String pGrobidHome = "/Users/lopez/grobid/grobid-home";
+		String pGrobidProperties = "/Users/lopez/grobid/grobid-home/config/grobid.properties";
+
 Then test the toy project:
 
 > mvn test
@@ -96,7 +101,14 @@ Copy the Grobid jar library (not the one-jar, the standard Grobid jar) under gro
 
 > copy target/grobid-core-`<current version>`.jar `path_to_grobid_test`/grobid-test-ant/lib
 
-The skeleton project contains the other required jar. Then test the toy project:
+The skeleton project contains the other required jar. 
+
+The paths to __grobid-home__ and to the property __grobid.properties__file must be changed in the file grobid-test/src/grobid_test/Testing.java according to your installation: 
+
+		String pGrobidHome = "/Users/lopez/grobid/grobid-home";
+		String pGrobidProperties = "/Users/lopez/grobid/grobid-home/config/grobid.properties";
+
+Then test the toy project:
 
 > ant testing
 
