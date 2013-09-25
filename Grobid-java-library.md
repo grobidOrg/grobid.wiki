@@ -9,21 +9,16 @@ This will create two jar files: grobid-core-`<current version>`.one-jar.jar and 
 
 ## Building with maven
 
-When using maven, you need to include in your pom file the path to the Grobid jar file, for instance as follow (replace `0.2.8` by the valid `<current version>`):
+When using maven, you need to include in your pom file the path to the Grobid jar file, for instance as follow (replace `0.2.10` by the valid `<current version>`):
 
 	<dependency>
 	    <groupId>org.grobid.core</groupId>
 	    <artifactId>grobid</artifactId>
-	    <version>0.2.8</version>
+	    <version>0.2.10</version>
 	    <scope>system</scope>
-	    <systemPath>${project.basedir}/lib/grobid-core-0.2.8.jar</systemPath>
+	    <systemPath>${project.basedir}/lib/grobid-core-0.2.10.jar</systemPath>
 	</dependency>
 
-## Building with ant
-
-If you are using __ant__ to build your project, you need to use the one-jar file: grobid-core-`<current version>`.one-jar.jar
-	
-The one-jar contains all the required library dependencies. 
 
 ## API call
 
@@ -68,7 +63,7 @@ When using Grobid, you have to initiate a context with the path to the Grobid re
 
 The context paths (pGrobidHome and pGrobidProperties) can be set by a property file, or for a web application by a web.xml file (see for instance grobid-service).
 
-## Skeleton project example
+## maven Skeleton project example
 
 In the following archive, you can find a toy example project integrating Grobid in a third party Java project using maven: [grobid-test](https://raw.github.com/kermitt2/grobid.github.com/master/grobid-test.zip). 
 
@@ -85,6 +80,26 @@ Copy the Grobid jar library under grobid-test/lib
 Then test the toy project:
 
 > mvn test
+
+
+## ant Skeleton project example
+
+If you are using __ant__ to build your project, the following archive gives a toy example ant project integrating Grobid in a third party Java project: [grobid-test](https://raw.github.com/kermitt2/grobid.github.com/master/grobid-test-ant.zip). 
+
+Create the grobid-core jar library
+
+> cd grobid-core
+
+> mvn clean install
+
+Copy the Grobid jar library (not the one-jar, the standard Grobid jar) under grobid-test-ant/lib. 
+
+> copy target/grobid-core-`<current version>`.jar `path_to_grobid_test`/grobid-test-ant/lib
+
+The skeleton project contains the other required jar. Then test the toy project:
+
+> ant testing
+
 
 ## Java main API
 
