@@ -2,7 +2,7 @@ Welcome to the grobid wiki!
 
 * [Grobid service quick start](https://github.com/grobid/grobid/wiki/Grobid-service-quick-start)
 
-* [Grobid batch quick start](https://github.com/grobid/grobid/wiki/Grobid-batch-quick-start)
+* [Using Grobid in batch](https://github.com/grobid/grobid/wiki/Grobid-batch-quick-start)
 
 * [Using Grobid RESTful services](https://github.com/grobid/grobid/wiki/Grobid-RESTful-service)
 
