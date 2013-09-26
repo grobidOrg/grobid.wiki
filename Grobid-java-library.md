@@ -1,4 +1,4 @@
-The RESTful API provides a simple and efficient way to use Grobid. As an alternative, the present page explains how to embed Grobid directly in your Java application. 
+The RESTful API provides a simple and efficient way to use and deploy Grobid. As an alternative, the present page explains how to embed Grobid directly in your Java application. 
 
 ## Build the project
 In the main directory:
@@ -77,7 +77,7 @@ Copy the Grobid jar library under grobid-test/lib
 
 > copy target/grobid-core-`<current version>`.jar `path_to_grobid_test`/grobid-test/lib
 
-The paths to __grobid-home__ and to the property __grobid.properties__file must be changed in the file grobid-test/src/main/java/org/grobidTest/MyGrobid.java according to your installation: 
+The paths to __grobid-home__ and to the property __grobid.properties__ file must be changed in the file grobid-test/src/main/java/org/grobidTest/MyGrobid.java according to your installation: 
 
 		String pGrobidHome = "/Users/lopez/grobid/grobid-home";
 		String pGrobidProperties = "/Users/lopez/grobid/grobid-home/config/grobid.properties";
@@ -103,7 +103,7 @@ Copy the Grobid jar library (not the one-jar, the standard Grobid jar) under gro
 
 The skeleton project contains the other required jar. 
 
-The paths to __grobid-home__ and to the property __grobid.properties__file must be changed in the file grobid-test/src/grobid_test/Testing.java according to your installation: 
+The paths to __grobid-home__ and to the property __grobid.properties__ file must be changed in the file grobid-test/src/grobid_test/Testing.java according to your installation: 
 
 		String pGrobidHome = "/Users/lopez/grobid/grobid-home";
 		String pGrobidProperties = "/Users/lopez/grobid/grobid-home/config/grobid.properties";
