@@ -1,11 +1,11 @@
 
-The library crf++ is a c++ library used by Grobid. When a new version is released, the sources have to be downloaded from the website (https://code.google.com/p/crfpp) and built.
+The library CRF++ is a c++ library used by Grobid. The integration is done via JNI, so this library has to be built and embedded for the different architectures to be supported. When a new version is released or for supporting a new architecture, the sources have to be downloaded from the website (https://code.google.com/p/crfpp), built and integrated into Grobid.
 
 ### Build
 
 The following steps are needed to build libcrfpp:
 
-Uunarchive the sources:
+Unarchive the sources:
 
 > gunzip CRF++-<version>.tar.gz && tar xvf CRF++-<version>.tar
 
@@ -93,7 +93,7 @@ This time it should give the path to current directory. It should display someth
 
 ### Integration to GROBID source
 
-The generated library has to be added in the open source project. Copy libcrfpp.so (See previous paragraph) and all linked libraries to <GROBID-ROOT-DIRECTORY>/grobid-home/lib/lin-<nb bits of the OS>:
+The generated library has to be added in the open source project. Copy libcrfpp.so (See previous paragraph) and all linked libraries to <GROBID-ROOT-DIRECTORY>/grobid-home/lib/lin-<nb bits of the OS>, for instance:
 
 > cp ld-linux-x86-64.so.2 libcrfpp.so libc.so.6 libgcc_s.so.1 libm.so.6 libpthread.so.0 libstdc++.so.6 <GROBID-ROOT-DIRECTORY>/grobid-home/lib/lin-<nb bits of the OS>
 
