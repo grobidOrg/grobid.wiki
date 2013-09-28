@@ -41,19 +41,19 @@ Check the links to external libraries:
 
 It should display something like that:
 
->        linux-vdso.so.1 =>  (0x00007fffa1dff000)
+        linux-vdso.so.1 =>  (0x00007fffa1dff000)
 
->        libpthread.so.0 => /lib64/libpthread.so.0 (0x00007fea0817b000)
+        libpthread.so.0 => /lib64/libpthread.so.0 (0x00007fea0817b000)
 
->        libstdc++.so.6 => /usr/lib64/libstdc++.so.6 (0x00007fea07e6f000)
+        libstdc++.so.6 => /usr/lib64/libstdc++.so.6 (0x00007fea07e6f000)
 
->        libm.so.6 => /lib64/libm.so.6 (0x00007fea07c19000)
+        libm.so.6 => /lib64/libm.so.6 (0x00007fea07c19000)
 
->        libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x00007fea07a02000)
+        libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x00007fea07a02000)
 
->        libc.so.6 => /lib64/libc.so.6 (0x00007fea076a3000)
+        libc.so.6 => /lib64/libc.so.6 (0x00007fea076a3000)
 
->        /lib64/ld-linux-x86-64.so.2 (0x00007fea085ee000)
+        /lib64/ld-linux-x86-64.so.2 (0x00007fea085ee000)
 
 Copy all external libraries to current path. The copied libraries should be:
 
@@ -77,19 +77,19 @@ Check again the links to external libraries:
 
 This time it should give the path to current directory. It should display something looking like that:
 
-> 	linux-vdso.so.1 =>  (0x00007fff6e757000)
+        linux-vdso.so.1 =>  (0x00007fff6e757000)
 
-> 	libpthread.so.0 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libpthread.so.0 (0x00007f40d5715000)
+        libpthread.so.0 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libpthread.so.0 (0x00007f40d5715000)
 
-> 	libstdc++.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libstdc++.so.6 (0x00007f40d5409000)
+        libstdc++.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libstdc++.so.6 (0x00007f40d5409000)
 
-> 	libm.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libm.so.6 (0x00007f40d51b3000)
+        libm.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libm.so.6 (0x00007f40d51b3000)
 
-> 	libgcc_s.so.1 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libgcc_s.so.1 (0x00007f40d4f9c000)
+        libgcc_s.so.1 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libgcc_s.so.1 (0x00007f40d4f9c000)
 
-> 	libc.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libc.so.6 (0x00007f40d4c3d000)
+        libc.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libc.so.6 (0x00007f40d4c3d000)
 
-> 	/lib64/ld-linux-x86-64.so.2 (0x00007f40d5b73000)
+        /lib64/ld-linux-x86-64.so.2 (0x00007f40d5b73000)
 
 ### Integration to GROBID source
 
