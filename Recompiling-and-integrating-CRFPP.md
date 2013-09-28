@@ -1,6 +1,4 @@
 
-## Build OF libcrfpp and integration to GROBID
-
 The library crf++ is a c++ library used by Grobid. When a new version is released, the sources have to be downloaded from the website (https://code.google.com/p/crfpp) and built.
 
 ### Build
@@ -79,19 +77,19 @@ Check again the links to external libraries:
 
 This time it should give the path to current directory. It should display something looking like that:
 
-> linux-vdso.so.1 =>  (0x00007fff6e757000)
+> 	linux-vdso.so.1 =>  (0x00007fff6e757000)
 
-> libpthread.so.0 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libpthread.so.0 (0x00007f40d5715000)
+> 	libpthread.so.0 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libpthread.so.0 (0x00007f40d5715000)
 
-> libstdc++.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libstdc++.so.6 (0x00007f40d5409000)
+> 	libstdc++.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libstdc++.so.6 (0x00007f40d5409000)
 
-> libm.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libm.so.6 (0x00007f40d51b3000)
+> 	libm.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libm.so.6 (0x00007f40d51b3000)
 
-> libgcc_s.so.1 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libgcc_s.so.1 (0x00007f40d4f9c000)
+> 	libgcc_s.so.1 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libgcc_s.so.1 (0x00007f40d4f9c000)
 
-> libc.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libc.so.6 (0x00007f40d4c3d000)
+> 	libc.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libc.so.6 (0x00007f40d4c3d000)
 
-> /lib64/ld-linux-x86-64.so.2 (0x00007f40d5b73000)
+> 	/lib64/ld-linux-x86-64.so.2 (0x00007f40d5b73000)
 
 ### Integration to GROBID source
 
