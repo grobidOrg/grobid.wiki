@@ -1,0 +1,107 @@
+
+## Build OF libcrfpp and integration to GROBID
+
+The library crf++ is a c++ library used by Grobid. When a new version is released, the sources have to be downloaded from the website (https://code.google.com/p/crfpp) and built.
+
+### Build
+
+The following steps are needed to build libcrfpp:
+
+Uunarchive the sources:
+
+> gunzip CRF++-<version>.tar.gz && tar xvf CRF++-<version>.tar
+
+Configure:
+
+> cd CRF++-<version>
+
+> ./configure --enable-shared=no --with-pic
+
+Make:
+
+> make
+
+The Makefile under java/Makfile generates the library libcrfpp.so and the jar file used for the JNI interface. libcrfpp.so depends on some other libraries. By default, the link to these libraries is done dynamically and depends of the environment. This can creates a problem when libcrfpp.so is used on a different environment than the one used for it build (the needed libraries may have a different version). To correct that, the option rpath has to be added in the file java/Makefile and all the linked libraries added in the same directory.
+
+Update of java/Makefile:
+
+> cd java
+
+> vi Makefile
+
+> add [,-rpath='$$ORIGIN/'] to the line [$(CXX) -shared $(TARGET)_wrap.o -o libcrfpp.so $(LIBS) -Wl]
+
+Check the java file CRF++-<version>/java/org/chasen/crfpp/Model.java. The method Model.createTagger should call the Tagger constructor with the following value: "new Tagger(cPtr, true)". If it is "new Tagger(cPtr, false)", the value has to be changed or GROBID will face some memory leaks.
+
+Make
+
+> make
+
+Check the links to external libraries:
+
+>> ldd libcrfpp.so
+
+It should display something like that:
+
+>        linux-vdso.so.1 =>  (0x00007fffa1dff000)
+
+>        libpthread.so.0 => /lib64/libpthread.so.0 (0x00007fea0817b000)
+
+>        libstdc++.so.6 => /usr/lib64/libstdc++.so.6 (0x00007fea07e6f000)
+
+>        libm.so.6 => /lib64/libm.so.6 (0x00007fea07c19000)
+
+>        libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x00007fea07a02000)
+
+>        libc.so.6 => /lib64/libc.so.6 (0x00007fea076a3000)
+
+>        /lib64/ld-linux-x86-64.so.2 (0x00007fea085ee000)
+
+Copy all external libraries to current path. The copied libraries should be:
+
+Ø     ld-linux-x86-64.so.2
+
+Ø     libcrfpp.so
+
+Ø     libc.so.6
+
+Ø     libgcc_s.so.1
+
+Ø     libm.so.6
+
+Ø     libpthread.so.0
+
+Ø     libstdc++.so.6
+
+Check again the links to external libraries:
+
+> ldd libcrfpp.so
+
+This time it should give the path to current directory. It should display something looking like that:
+
+> linux-vdso.so.1 =>  (0x00007fff6e757000)
+
+> libpthread.so.0 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libpthread.so.0 (0x00007f40d5715000)
+
+> libstdc++.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libstdc++.so.6 (0x00007f40d5409000)
+
+> libm.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libm.so.6 (0x00007f40d51b3000)
+
+> libgcc_s.so.1 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libgcc_s.so.1 (0x00007f40d4f9c000)
+
+> libc.so.6 => /home/dr86645/libcrfpp/CRFPP-0.57/java/./libc.so.6 (0x00007f40d4c3d000)
+
+> /lib64/ld-linux-x86-64.so.2 (0x00007f40d5b73000)
+
+### Integration to GROBID source
+
+The generated library has to be added in the open source project. Copy libcrfpp.so (See previous paragraph) and all linked libraries to <GROBID-ROOT-DIRECTORY>/grobid-home/lib/lin-<nb bits of the OS>:
+
+> cp ld-linux-x86-64.so.2 libcrfpp.so libc.so.6 libgcc_s.so.1 libm.so.6 libpthread.so.0 libstdc++.so.6 <GROBID-ROOT-DIRECTORY>/grobid-home/lib/lin-<nb bits of the OS>
+
+The jar file has to be deployed in the local repository in grobid-core:
+
+> mvn install:install-file -Dfile=CRFPP.jar -DgroupId="org.chasen" -DartifactId="crfpp" -Dversion="<version>" -Dpackaging="jar" -DlocalRepositoryPath="<GROBID-ROOT-DIRECTORY>/grobid-home/lib"
+
+Then the dependency version of crfpp in grobid-core/pom.xml has to be updated.
+

@@ -10,6 +10,8 @@ Welcome to the grobid wiki!
 
 * [Training the different models of Grobid](https://github.com/grobid/grobid/wiki/Training-the-models-of-Grobid)
 
+* [Recompiling and integrating CRF++ into Grobid](https://github.com/grobid/grobid/wiki/Recompiling-and-integrating-CRFPP)
+
 * [References](https://github.com/grobid/grobid/wiki/References)
 
 * [Javadoc](http://grobid.github.com/)
