@@ -1,10 +1,5 @@
 -
-## Download grobid from github
-Clone source code from github:
-> git clone https://github.com/grobid/grobid.git
-
-Or download directly the zip file:
-> https://github.com/grobid/grobid/zipball/master
+## [Download sources from github](https://github.com/kermitt2/grobid/wiki/Download-grobid-from-github)
 
 ## Build the project
 In the main directory:
