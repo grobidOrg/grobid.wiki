@@ -1,9 +1,6 @@
 The RESTful API provides a simple and efficient way to use and deploy Grobid. As an alternative, the present page explains how to embed Grobid directly in your Java application. 
 
-## Build the project
-In the main directory:
-
-> mvn clean install
+## [Build the project](https://github.com/kermitt2/grobid/wiki/Build-the-project)
 
 This will create two jar files: grobid-core-`<current version>`.one-jar.jar and grobid-core-`<current version>`.jar
 
