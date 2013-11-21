@@ -19,6 +19,8 @@ Make:
 
 > make
 
+Install the library either under the default path or the one indicated when running the config script. 
+
 The Makefile under java/Makfile generates the library libcrfpp.so and the jar file used for the JNI interface. libcrfpp.so depends on some other libraries. By default, the link to these libraries is done dynamically and depends of the environment. This can creates a problem when libcrfpp.so is used on a different environment than the one used for it build (the needed libraries may have a different version). To correct that, the option rpath has to be added in the file java/Makefile and all the linked libraries added in the same directory.
 
 Update of java/Makefile:
@@ -27,7 +29,9 @@ Update of java/Makefile:
 
 > vi Makefile
 
-> add [,-rpath='$$ORIGIN/'] to the line [$(CXX) -shared $(TARGET)_wrap.o -o libcrfpp.so $(LIBS) -Wl]
+> add [ -Wl,-rpath='$$ORIGIN/'] to the line [$(CXX) -shared $(TARGET)_wrap.o -o libcrfpp.so $(LIBS)]
+
+If you not have installed the CRF++ library at the default location, at this point you might possibly need to indicate the include and lib path. 
 
 Check the java file CRF++-<version>/java/org/chasen/crfpp/Model.java. The method Model.createTagger should call the Tagger constructor with the following value: "new Tagger(cPtr, true)". If it is "new Tagger(cPtr, false)", the value has to be changed or GROBID will face some memory leaks.
 
@@ -55,7 +59,7 @@ It should display something like that:
 
         /lib64/ld-linux-x86-64.so.2 (0x00007fea085ee000)
 
-Copy all external libraries to current path. The copied libraries should be:
+Copy all external libraries to current path. The copied libraries should be for the above case:
 
 Ø     ld-linux-x86-64.so.2
 
