@@ -1,7 +1,21 @@
 -
-## [Download sources from github](https://github.com/kermitt2/grobid/wiki/Download-grobid-from-github)
+<!--- ## [Download sources from github](https://github.com/kermitt2/grobid/wiki/Download-grobid-from-github) -->
 
-## [Build the project](https://github.com/kermitt2/grobid/wiki/Build-the-project)
+Clone source code from github:
+> git clone https://github.com/grobid/grobid.git
+
+Or download directly the zip file:
+> https://github.com/grobid/grobid/zipball/master
+
+<!--- ## [Build the project](https://github.com/kermitt2/grobid/wiki/Build-the-project) -->
+
+The normal method for building the project is via maven. In the main directory:
+> mvn clean install
+
+You can skip the tests as follow:
+> mvn -Dmaven.test.skip=true clean install
+
+It is also possible to build the project with ant. This could be useful for integrating Grobid in an ant project, or when no internet connection is available in a secure development environment, or when people are allergic to maven. Supported ant targets are compile, clean, test and package. 
 
 ## Lauch the server
 Go in grobid-service directory:
