@@ -3,7 +3,7 @@
 
 Grobid uses different CRF models depending on the labeling task to be realized. For a complex extraction and parsing tasks (for instance header extraction and parsing), several models are used in cascade. The current models are the following:
 
-* affiliation
+* affiliation-address
 * date
 * citation
 * header
@@ -11,7 +11,7 @@ Grobid uses different CRF models depending on the labeling task to be realized. 
 * name-header
 * patent
 
-The following models are experimental:
+The following models are experimental and it is not advised to use them at this time:
 
 * chemical entities
 * fulltext
@@ -28,15 +28,15 @@ When generating a new model, a segmentation of data can be done (e.g. 80%-20%) b
 
 - manually: annotated data are moved into two folders, data for training have to be present under `grobid-trainer/resources/dataset/*MODEL*/corpus/`, and data for evaluation under `grobid-trainer/resources/dataset/*MODEL*/evaluation/`. 
 
-- automatically: The data present under `grobid-trainer/resources/dataset/header/corpus` is randomly split following a given ratio (e.g. 0.8 for 80%). The first part is used for training and the second for evaluation.
+- automatically: The data present under `grobid-trainer/resources/dataset/header/corpus` are randomly split following a given ratio (e.g. 0.8 for 80%). The first part is used for training and the second for evaluation.
 
-Given the possible need to run the training and the evaluation of the new model separately or not and the possibility to split automatically the training data, there are different ways to generate the new model and run the evaluation. For any methods, the new generated model is saved directly under grobid-home/models and replace the previous one. A rollback can be made by replacing the newly generated model by the backup record (`<model name>.crf.old`).
+There are different ways to generate the new model and run the evaluation, whether running the training and the evaluation of the new model separately or not, and whether to split automatically the training data or not. For any methods, the newly generated models are saved directly under grobid-home/models and replace the previous one. A rollback can be made by replacing the newly generated model by the backup record (`<model name>.crf.old`).
 
 ### Train and evaluation in one command
 Run the following maven command to execute both training and evaluation: 
 > mvn generate-resources -P`<maven goal. I.E: train_name_header>` -e.
 
-The goal names, are set in the file grobid-trainer/pom.xml
+The goal names, are set in the file grobid-trainer/pom.xml (`train_header`, `train_date`, `train_name_header`, `train_name_citation`, `train_citation`, `train_affiliation_address`, `train_fulltext`, `train_patent_citation`).
 
 The files used for the training are located under `grobid-trainer/resources/dataset/*MODEL*/corpus`, and the evaluation files under `grobid-trainer/resources/dataset/*MODEL*/evaluation`. 
 
@@ -59,7 +59,7 @@ Automatically split data, train and evaluate:
 For instance, training the date model with a ratio of 75% for training and 25% for evaluation:
 > java -Xmx1024m -jar grobid-trainer-`<current version>`.one-jar.jar 2 date -gH /path/to/grobid-home -s 0.75
 
-A ratio of 1.0 means that all the data available under `grobid-trainer/resources/dataset/*MODEL*/corpus/` will be used for training the model, and the evaluation will be empty. 
+A ratio of 1.0 means that all the data available under `grobid-trainer/resources/dataset/*MODEL*/corpus/` will be used for training the model, and the evaluation will be empty. *Automatic split data, train and evaluate* is for the moment only available for the following models: header, citation, date, name-citation, name-header and affiliation-address.
 
 Several runs with different files to evaluate can be made to have a more reliable evaluation (e.g. 10 fold cross-validation). For the time being, such segmentation and iterative evaluation is not implemented. 
 
