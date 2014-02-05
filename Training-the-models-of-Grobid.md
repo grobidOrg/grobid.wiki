@@ -17,16 +17,20 @@ The following models are experimental:
 * fulltext
 * ebook
 
-The models are located under grobid-home/models. Each of these models can be retrained using amended or additional training data. 
+The models are located under grobid-home/models. Each of these models can be retrained using amended or additional training data. For production, a model is trained with all the available training data to maximize the performance. For development purposes, it is also possible to evaluate a model with part of the training data. 
 
 ## Train and evaluate
 
 The sub-project grobid-trainer is be used for training. The training data is located under the grobid-trainer/resources folder, more precisely under grobid-trainer/resources/dataset/*MODEL*/corpus/ 
 where *MODEL* is the name of the model (so for instance, grobid-trainer/resources/dataset/date/corpus/). 
 
-When generating a new model, a segmentation of data can be done (e.g. 80%-20%) between TEI files for training and for evaluating. Data for training have to be present under `grobid-trainer/resources/dataset/header/corpus/<tei or headers given extension>`, and data for evaluation under `grobid-trainer/resources/dataset/header/evaluation/<tei or headers given extension>`. The evaluation set can be empty. 
+When generating a new model, a segmentation of data can be done (e.g. 80%-20%) between TEI files for training and for evaluating. This segmentation can be done following two manner: 
+
+- manually: annotated data are moved into two folders, data for training have to be present under `grobid-trainer/resources/dataset/*MODEL*/corpus/`, and data for evaluation under `grobid-trainer/resources/dataset/*MODEL*/evaluation/`. 
+
+- automatically: The data present under `grobid-trainer/resources/dataset/header/corpus` is randomly split following a given ratio (e.g. 0.8 for 80%). The first part is used for training and the second for evaluation.
 	
-Given the possible need to run the training and the evaluation of the new model separately or not, there are two ways to generate the new model and run the evaluation. For both methods, the new generated model is saved directly under grobid-home and replace the previous one. A rollback can be made by replacing the newly generated model by the backup record (`<model name>.crf.old`).
+Given the possible need to run the training and the evaluation of the new model separately or not and the possibility to split automatically the training data, there are different ways to generate the new model and run the evaluation. For any methods, the new generated model is saved directly under grobid-home/models and replace the previous one. A rollback can be made by replacing the newly generated model by the backup record (`<model name>.crf.old`).
 
 ### Train and evaluation in one command
 Run the following maven command to execute both training and evaluation: 
@@ -34,14 +38,23 @@ Run the following maven command to execute both training and evaluation:
 
 The goal names, are set in the file grobid-trainer/pom.xml
 
+The files used for the training are located under `grobid-trainer/resources/dataset/*MODEL*/corpus`, and the evaluation files under `grobid-trainer/resources/dataset/*MODEL*/evaluation`. 
+
 ### Train and evaluation separately
 Go in grobid-trainer/target and run the class TrainerRunner:
 
 Train (genarate the new model):
 > java -Xmx1024m -jar grobid-trainer-`<current version>`.one-jar.jar 0 `<name of the model>` -gH /path/to/grobid-home
 
+The training files considered are located under grobid-trainer/resources/dataset/*MODEL*/corpus
+
 Evaluate:
 > java -Xmx1024m -jar grobid-trainer-`<current version>`.one-jar.jar 1 `<name of the model>` -gH /path/to/grobid-home
+
+The considered evaluation files are located under grobid-trainer/resources/dataset/*MODEL*/evaluation
+
+Automatically split data, train and evaluate:
+> java -Xmx1024m -jar grobid-trainer-`<current version>`.one-jar.jar 2 `<name of the model>` -gH /path/to/grobid-home -s `<segmentation ratio as a number between 0 and 1, e.g. 0.8 for 80%>`
 
 Several runs with different files to evaluate can be made to have a more reliable evaluation (e.g. 10 fold cross-validation). For the time being, such segmentation and iterative evaluation is not implemented. 
 
