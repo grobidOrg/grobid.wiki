@@ -34,7 +34,7 @@ There are different ways to generate the new model and run the evaluation, wheth
 
 ### Train and evaluation in one command
 Run the following maven command to execute both training and evaluation: 
-> mvn generate-resources -P`<maven goal. I.E: train_name_header>` -e.
+> mvn generate-resources -P`<maven goal. I.E: train_name_header>` -e
 
 The goal names, are set in the file grobid-trainer/pom.xml (`train_header`, `train_date`, `train_name_header`, `train_name_citation`, `train_citation`, `train_affiliation_address`, `train_fulltext`, `train_patent_citation`).
 
