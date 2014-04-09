@@ -9,6 +9,17 @@ Unarchive the sources:
 
 > gunzip CRF++-<version>.tar.gz && tar xvf CRF++-<version>.tar
 
+Update the SWIG mapping file with the one provided by Grobid:
+
+cp <GROBID-ROOT-DIRECTORY>/grobid-core/src/main/resources/CRFPP.i CRF++-<version>/swig/CRFPP.i
+
+As compared to the existing CRFPP.i file present in the CRF++ distribution, this extended CRFPP.i contains mapping for calling the CRF++ training method in Java via JNI. 
+
+Generate the SWIG files:
+
+> cd CRF++-<version>/swig
+> make clean java
+
 Configure:
 
 > cd CRF++-<version>
