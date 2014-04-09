@@ -11,7 +11,7 @@ Unarchive the sources:
 
 Update the SWIG mapping file with the one provided by Grobid:
 
-> cp <GROBID-ROOT-DIRECTORY>/grobid-core/src/main/resources/CRFPP.i CRF++-<version>/swig/CRFPP.i
+> cp GROBID-ROOT-DIRECTORY/grobid-core/src/main/resources/CRFPP.i CRF++-<version>/swig/CRFPP.i
 
 As compared to the existing CRFPP.i file present in the CRF++ distribution, this extended CRFPP.i contains mapping for calling the CRF++ training method in Java via JNI. 
 
@@ -108,13 +108,13 @@ This time it should give the path to current directory. It should display someth
 
 ### Integration to GROBID source
 
-The generated library has to be added in the open source project. Copy libcrfpp.so (See previous paragraph) and all linked libraries to <GROBID-ROOT-DIRECTORY>/grobid-home/lib/lin-<nb bits of the OS>, for instance:
+The generated library has to be added in the open source project. Copy libcrfpp.so (See previous paragraph) and all linked libraries to GROBID-ROOT-DIRECTORY/grobid-home/lib/lin-<nb bits of the OS>, for instance:
 
-> cp ld-linux-x86-64.so.2 libcrfpp.so libc.so.6 libgcc_s.so.1 libm.so.6 libpthread.so.0 libstdc++.so.6 <GROBID-ROOT-DIRECTORY>/grobid-home/lib/lin-<nb bits of the OS>
+> cp ld-linux-x86-64.so.2 libcrfpp.so libc.so.6 libgcc_s.so.1 libm.so.6 libpthread.so.0 libstdc++.so.6 GROBID-ROOT-DIRECTORY/grobid-home/lib/lin-<nb bits of the OS>
 
 The jar file has to be deployed in the local repository in grobid-core:
 
-> mvn install:install-file -Dfile=CRFPP.jar -DgroupId="org.chasen" -DartifactId="crfpp" -Dversion="<version>" -Dpackaging="jar" -DlocalRepositoryPath="<GROBID-ROOT-DIRECTORY>/grobid-home/lib"
+> mvn install:install-file -Dfile=CRFPP.jar -DgroupId="org.chasen" -DartifactId="crfpp" -Dversion="<version>" -Dpackaging="jar" -DlocalRepositoryPath="GROBID-ROOT-DIRECTORY/grobid-home/lib"
 
 Then the dependency version of crfpp in grobid-core/pom.xml has to be updated.
 
