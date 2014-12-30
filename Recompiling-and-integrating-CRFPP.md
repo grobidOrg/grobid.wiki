@@ -1,3 +1,10 @@
+Grobid can be used with two different CRF libraries: Wapiti (the default and most performant one) and CRF++ (the historical one). The choice of the library is specified by the property `grobid.crf.engine` in the property file under `grobid-home/config/grobid.properties`:
+
+     grobid.crf.engine=wapiti
+
+or 
+
+     grobid.crf.engine=crfpp 
 
 The library CRF++ is a c++ library used by Grobid. The integration is done via JNI, so this library has to be built and embedded for the different architectures to be supported. When a new version is released or for supporting a new architecture, the sources have to be downloaded from the website (https://code.google.com/p/crfpp), built and integrated into Grobid.
 

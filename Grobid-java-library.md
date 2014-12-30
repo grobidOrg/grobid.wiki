@@ -6,12 +6,12 @@ This will create two jar files: grobid-core-`<current version>`.one-jar.jar and 
 
 ## Building with maven
 
-When using maven, you need to include in your pom file the path to the Grobid jar file, for instance as follow (replace `0.2.10` by the valid `<current version>`):
+When using maven, you need to include in your pom file the path to the Grobid jar file, for instance as follow (replace `0.3.0` by the valid `<current version>`):
 
 	<dependency>
 	    <groupId>org.grobid.core</groupId>
 	    <artifactId>grobid</artifactId>
-	    <version>0.2.10</version>
+	    <version>0.3.0</version>
 	    <scope>system</scope>
 	    <systemPath>${project.basedir}/lib/grobid-core-0.2.10.jar</systemPath>
 	</dependency>

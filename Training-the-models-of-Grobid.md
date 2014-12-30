@@ -10,6 +10,8 @@ Grobid uses different CRF models depending on the labeling task to be realized. 
 * name-citation
 * name-header
 * patent
+* segmentation
+* reference-segmentation
 
 The following models are experimental and it is not advised to use them at this time:
 
@@ -68,9 +70,9 @@ Several runs with different files to evaluate can be made to have a more reliabl
 
 ## Generation of training data
 	
-To generate some training datas from some input pdf, the batch grobid-core-`<current version>`.one-jar.jar can be used: [Grobid batch](https://github.com/grobid/grobid/wiki/Grobid-batch-quick-start) (createTrainingHeader, createTrainingFulltext, createTrainingPatentcitations).
+To generate some training datas from some input pdf, the batch grobid-core-`<current version>`.one-jar.jar can be used: [Grobid batch](https://github.com/grobid/grobid/wiki/Grobid-batch-quick-start) (createTrainingHeader, createTrainingFulltext, createTrainingPatentcitations, createTrainingSegmentation, createTrainingReferenceSegmentation).
 
-For each pdf in input directory GROBID generates 1 header file (`*.header`)  and a collection (one per model used) of TEI files (`*.tei.xml`). Each model has separate training data, and thus uses separate files. So we have one file for header (`*.header.tei.xml`), one for names, one for dates, etc...
+In the case of `createTrainingHeader`, for each pdf in input directory GROBID generates 1 header file (`*.training.header`)  and a collection (one per model used) of TEI files (`*.training.[model_name].tei.xml`). Each model has separate training data, and thus uses separate files. So we have one file for header (`*.training.header.tei.xml`), one for dates (`*.training.date.tei.xml`), one for names, etc...
 
 If you wish to maintain the training corpus as gold standard, these automatically generated data have to be checked and corrected manually before being moved to the training/evaluation folder of the corresponding model. 
 

@@ -6,7 +6,7 @@ GROBID: Combining Automatic Bibliographic Data Recognition and Term Extraction f
 
 ## Presentations on Grobid
 
-[GROBID in 20 slides](<https://github.com/grobid/wiki/GROBID.pdf).
+[GROBID in 20 slides](<https://github.com/grobid/wiki/GROBID.pdf) (2012).
 
 ## Project reference
 

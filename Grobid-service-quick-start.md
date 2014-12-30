@@ -24,10 +24,16 @@ Go in grobid-service directory:
 Run the following comand:
 > mvn jetty:run-war
 
+To skip the tests:
+> mvn -Dmaven.test.skip=true jetty:run-war
+
 ## Test grobid
+
 The welcome page is: 
 > http://localhost:8080
 
+The RESTful API can be tested under `Services`.
+
 ## Administration / Password
 
-A password is required to access the administration page. To learn which is the default password and how to configure it [see here](https://github.com/kermitt2/grobid/wiki/RESTful-services-password)
+A password is required to access the administration page. The default password and how to configure it are described [here](https://github.com/kermitt2/grobid/wiki/RESTful-services-password)

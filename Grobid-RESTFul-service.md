@@ -20,6 +20,8 @@ The service can work following two modes:
 
 Grobid REST services are documented in the following document: [grobid-service/src/main/doc/grobid-service_manual.pdf](https://github.com/kermitt2/grobid/blob/master/grobid-service/src/main/doc/grobid-service-manual.pdf)
 
+The documentation covers the administrative API, the usage of the web console, the extraction and parsing API and gives some examples of usages with `curl` command lines. 
+
 ## Administration / Password
 
-A password is required to access the administration page. To learn which is the default password and how to configure it [see here](https://github.com/kermitt2/grobid/wiki/RESTful-services-password)
+A password is required to access the administration page. The default password and how to configure it are described [here](https://github.com/kermitt2/grobid/wiki/RESTful-services-password)
