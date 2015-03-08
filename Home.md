@@ -10,7 +10,7 @@ Welcome to the grobid wiki!
 
 * [Training the different models of Grobid](https://github.com/grobid/grobid/wiki/Training-the-models-of-Grobid)
 
-* [TEI encoding of results](https://github.com/grobid/grobid/wiki/TEI_encoding_of_results)
+* [TEI encoding of results](https://github.com/grobid/grobid/wiki/TEI-encoding-of-results)
 
 * [Recompiling and integrating CRF++ into Grobid](https://github.com/grobid/grobid/wiki/Recompiling-and-integrating-CRFPP)
 
