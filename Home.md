@@ -12,7 +12,7 @@ Welcome to the grobid wiki!
 
 * [TEI encoding of results](https://github.com/grobid/grobid/wiki/TEI-encoding-of-results)
 
-* [Recompiling and integrating CRF++ into Grobid](https://github.com/grobid/grobid/wiki/Recompiling-and-integrating-CRFPP)
+* [Recompiling and integrating CRF libraries into Grobid](https://github.com/grobid/grobid/wiki/Recompiling-and-integrating-CRF-libraries)
 
 * [References](https://github.com/grobid/grobid/wiki/References)
 

@@ -1,3 +1,9 @@
+## Services
+
+Grobid REST services are documented in the following document: [grobid-service/src/main/doc/grobid-service_manual.pdf](https://github.com/kermitt2/grobid/blob/master/grobid-service/src/main/doc/grobid-service-manual.pdf)
+
+The documentation covers the administrative API, the usage of the web console, the extraction and parsing API and gives some examples of usages with `curl` command lines. 
+
 ## Parallel mode
 
 The Grobid RESTful API provides a simple and efficient way to use the library. 
@@ -15,12 +21,6 @@ The service can work following two modes:
 	> org.grobid.service.is.parallel.execution=false
 
 	This mode is adapted for server running with a low amount of RAM.
-
-## Services
-
-Grobid REST services are documented in the following document: [grobid-service/src/main/doc/grobid-service_manual.pdf](https://github.com/kermitt2/grobid/blob/master/grobid-service/src/main/doc/grobid-service-manual.pdf)
-
-The documentation covers the administrative API, the usage of the web console, the extraction and parsing API and gives some examples of usages with `curl` command lines. 
 
 ## Administration / Password
 

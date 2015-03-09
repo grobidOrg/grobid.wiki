@@ -65,8 +65,6 @@ A ratio of 1.0 means that all the data available under `grobid-trainer/resources
 
 Several runs with different files to evaluate can be made to have a more reliable evaluation (e.g. 10 fold cross-validation). For the time being, such segmentation and iterative evaluation is not implemented. 
 
-***
-
 
 ## Generation of training data
 	
@@ -74,7 +72,11 @@ To generate some training datas from some input pdf, the batch grobid-core-`<cur
 
 In the case of `createTrainingHeader`, for each pdf in input directory GROBID generates 1 header file (`*.training.header`)  and a collection (one per model used) of TEI files (`*.training.[model_name].tei.xml`). Each model has separate training data, and thus uses separate files. So we have one file for header (`*.training.header.tei.xml`), one for dates (`*.training.date.tei.xml`), one for names, etc...
 
-If you wish to maintain the training corpus as gold standard, these automatically generated data have to be checked and corrected manually before being moved to the training/evaluation folder of the corresponding model. 
+If you wish to maintain the training corpus as gold standard, these automatically generated data have to be checked and corrected manually before being moved to the training/evaluation folder of the corresponding model. For correcting/checking these data, the guidelines presented in the next section must be followed to ensure the consistency of the whole training sets. 
 
 
-	
+## Training guidelines
+
+A guideline is available describing the different models and how the corresponding training data should be annotated: [Guideline for training data](https://github.com/kermitt2/grobid/blob/master/grobid-trainer/doc/GuidelinesTrainingData.pdf). 
+
+The encoding of affiliations is further described in this additional guideline: [Guideline for affiliations](https://github.com/kermitt2/grobid/blob/master/grobid-trainer/doc/affiliation-guidelines.pdf).

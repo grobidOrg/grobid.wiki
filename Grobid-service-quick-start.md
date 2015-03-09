@@ -37,3 +37,9 @@ The RESTful API can be tested under `Services`.
 ## Administration / Password
 
 A password is required to access the administration page. The default password and how to configure it are described [here](https://github.com/kermitt2/grobid/wiki/RESTful-services-password)
+
+## Documentation
+
+For a complete description of the available RESTfull services and more usage information, see the following page: 
+
++ [Grobid RESTFul service](https://github.com/kermitt2/grobid/wiki/Grobid-RESTful-service)

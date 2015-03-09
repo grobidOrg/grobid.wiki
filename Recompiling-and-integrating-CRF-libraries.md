@@ -6,6 +6,16 @@ or
 
      grobid.crf.engine=crfpp 
 
+
+## Wapiti
+
+For Grobid, we are using a specific fork of the original Wapiti distribution: [Wapiti fork for Grobid](https://github.com/kermitt2/Wapiti).
+
+This version includes in particular SWIG mapping providing a JNI interface and some bug fixing. The instruction for building the library are given on the above GitHub repo. 
+
+
+## CRF++
+
 The library CRF++ is a c++ library used by Grobid. The integration is done via JNI, so this library has to be built and embedded for the different architectures to be supported. When a new version is released or for supporting a new architecture, the sources have to be downloaded from the website (https://code.google.com/p/crfpp), built and integrated into Grobid.
 
 ### Build
