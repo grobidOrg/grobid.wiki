@@ -36,11 +36,18 @@ There are different ways to generate the new model and run the evaluation, wheth
 
 ### Train and evaluation in one command
 Run the following maven command to execute both training and evaluation: 
-> mvn generate-resources -P`<maven goal. I.E: train_name_header>` -e
+> mvn generate-resources -P`<maven goal. I.E: train_name-header>` -e
 
 The goal names, are set in the file grobid-trainer/pom.xml (`train_header`, `train_date`, `train_name_header`, `train_name_citation`, `train_citation`, `train_affiliation_address`, `train_fulltext`, `train_patent_citation`).
 
 The files used for the training are located under `grobid-trainer/resources/dataset/*MODEL*/corpus`, and the evaluation files under `grobid-trainer/resources/dataset/*MODEL*/evaluation`. 
+
+Examples for training the header model: 
+> mvn generate-resources -Ptrain_header -e
+
+Examples for training the model for names in header: 
+> mvn generate-resources -Ptrain_name-header -e
+
 
 ### Train and evaluation separately
 Go in grobid-trainer/target and run the class TrainerRunner:

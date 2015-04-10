@@ -10,6 +10,8 @@ Welcome to the grobid wiki!
 
 * [Training the different models of Grobid](https://github.com/grobid/grobid/wiki/Training-the-models-of-Grobid)
 
+* [Evaluating against PubMedCentral gold data](https://github.com/grobid/grobid/wiki/Evaluation-against-a-PubMedCentral-set)
+
 * [TEI encoding of results](https://github.com/grobid/grobid/wiki/TEI-encoding-of-results)
 
 * [Recompiling and integrating CRF libraries into Grobid](https://github.com/grobid/grobid/wiki/Recompiling-and-integrating-CRF-libraries)
