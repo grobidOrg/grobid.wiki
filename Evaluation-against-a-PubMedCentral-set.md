@@ -1,12 +1,12 @@
 Individual models can be evaluated as explained in [Training the different models of Grobid](https://github.com/grobid/grobid/wiki/Training-the-models-of-Grobid).
 
-For an end-to-end evaluation, covering the whole extraction process from the parsing of PDF to the end result of the cascading of several CRF models, GROBID includes an evaluation progress against a set of PubMedCentral articles. For its publications, PubMedCentral provides both PDF and fulltext XML files in the NLM format. Keeping in mind some limits described bellow, it is possible to estimate the ability of Grobid to extract and normalize the content of the PDF documents for matching the quality of the NLM file. 
+For an end-to-end evaluation, covering the whole extraction process from the parsing of PDF to the end result of the cascading of several CRF models, GROBID includes an evaluation progress against a set of [PubMed Central](http://www.ncbi.nlm.nih.gov/pmc) articles. For its publications, PubMed Central provides both PDF and fulltext XML files in the [NLM](http://www.ncbi.nlm.nih.gov/pmc/pmcdoc/tagging-guidelines/article/style.html) format. Keeping in mind some limits described bellow, it is possible to estimate the ability of Grobid to extract and normalize the content of the PDF documents for matching the quality of the NLM file. 
 
 ### Getting PubMedCentral gold-standard data 
 
 We are currently evaluating GROBID using the `PMC_sample_1943` dataset compiled by Alexandru Constantin. The dataset is available at this [url](http://pdfx.cs.man.ac.uk/serve/PMC_sample_1943.zip) (1.5GB in size). The sample dataset contains 1943 articles from 1943 different journals corresponding to the latest publications from a 2011 snapshot. 
 
-Any similar PubMedCentral set of articles could normally be used, as long they follow the same directory structure: one directory per article containing at least the corresponding PDF file and the reference NLM file. 
+Any similar PubMed Central set of articles could normally be used, as long they follow the same directory structure: one directory per article containing at least the corresponding PDF file and the reference NLM file. 
 
 We suppose in the following that the archive is decompressed under `PATH_TO_PMC/PMC_sample_1943/`.
 
@@ -15,11 +15,11 @@ We suppose in the following that the archive is decompressed under `PATH_TO_PMC/
 
 The following command line is used to run and evaluate Grobid on the dataset:
 
-> mvn compile exec:exec -PPubMedCentralEval -Dpmc=`PATH_TO_PMC/PMC_sample_1943/` -Drun=1
+> mvn compile exec:exec -PPubMedCentralEval -Dpmc=*PATH_TO_PMC/PMC_sample_1943* -Drun=1
 
 The parameters `run` indicates if GROBID has to be executed on all the PDF of the data set. The resulting TEI file will be added in each article subdirectory. If you only want to run the evaluation without re-executing Grobid on the PDF, set the parameter to 0:
 
-> mvn compile exec:exec -PPubMedCentralEval -Dpmc=`PATH_TO_PMC/PMC_sample_1943/` -Drun=0
+> mvn compile exec:exec -PPubMedCentralEval -Dpmc=*PATH_TO_PMC/PMC_sample_1943* -Drun=0
 
 ### Evaluation results
 
@@ -28,15 +28,6 @@ The evaluation provides precision, recall and f-score for the different fields i
 
 ### Matching techniques
 
-The evaluation covers four string matching variants for textual fields
-		// fidelity between observed and expected strings, in line with other evaluations
-		// in the litterature: 
-		// - strict, i.e. exact match
-		// - soft, matching ignoring punctuations, character case and extra space characters 
-		// - Levenshtein distance (relative to the max length of fields)
-		// - Ratcliff/Obershelp similarity
-		// These variants only apply to textual fields, not numerical and dates fields 
-		// (such as volume, issue, dates).
 
 The evaluation covers four different string matching techniques for textual fields, based on the existing evaluation approaches observed in the litterature:
 
@@ -44,9 +35,9 @@ The evaluation covers four different string matching techniques for textual fiel
 
 * __soft__ corresponding to matching ignoring punctuations, character case and space character mismatches,
 
-* __relative Levenshtein distance__ relative to the max length of fields
+* __relative Levenshtein distance__ relative to the max length of two strings
 
-* __Ratcliff/Obershelp similarity__ 
+* [__Ratcliff/Obershelp similarity__](http://xlinux.nist.gov/dads/HTML/ratcliffObershelp.html) 
 
 These macthing variants only apply to textual fields, not numerical and dates fields (such as volume, issue, dates, pages).
 
