@@ -1,22 +1,28 @@
+## Presentations on Grobid
+
+[GROBID in 30 slides](https://github.com/kermitt2/grobid/wiki/grobid-04-2015.pdf) (2015).
+
+[GROBID in 20 slides](https://github.com/kermitt2/grobid/wiki/GROBID.pdf) (2012).
+
 ## Papers on Grobid
 
 Automatic Extraction and Resolution of Bibliographical References in Patent Documents. P. Lopez. First Information Retrieval Facility Conference (IRFC), Vienna, May 2010. LNCS 6107, pp. 120-135. Springer, Heidelberg (2010).
 
 GROBID: Combining Automatic Bibliographic Data Recognition and Term Extraction for Scholarship Publications. P. Lopez. Proceedings of the 13th European Conference on Digital Library (ECDL), Corfu, Greece, 2009.
 
-## Presentations on Grobid
-
-[GROBID in 20 slides](<https://github.com/grobid/wiki/GROBID.pdf>) (2012).
-
 ## Project reference
 
 You can simply refer to the github project:
 
-<https://github.com/grobid/grobid>
+GROBID (2008-2015) <https://github.com/kermitt2/grobid>
 
 ## Evalution
 
 M. Lipinski, K. Yao, C. Breitinger, J. Beel, and B. Gipp, Evaluation of Header Metadata Extraction Approaches and Tools for Scientific PDF Documents, in Proceedings of the 13th ACM/IEEE-CS Joint Conference on Digital Libraries (JCDL), Indianapolis, IN, USA, 2013. 
+
+Phil Gooch and Kris Jack, [How well does Mendeley’s Metadata Extraction Work?](https://krisjack.wordpress.com/2015/03/12/how-well-does-mendeleys-metadata-extraction-work/)
+
+[Meta-eval](https://github.com/allenai/meta-eval)
 
 ## Articles on CRF for bibliographical extraction
 
@@ -29,3 +35,7 @@ Isaac G. Councill, C. Lee Giles, Min-Yen Kan. (2008) ParsCit: An open-source CRF
 CiteSeerX page on [Scholarly Information Extraction](http://csxstatic.ist.psu.edu/about/scholarly-information-extraction) which list many tools and related information. 
 
 [parsCit](http://wing.comp.nus.edu.sg/parsCit)
+
+[CERMINE](https://github.com/CeON/CERMINE)
+
+[Metatagger](https://github.com/iesl/rexa1-metatagger)
