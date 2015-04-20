@@ -43,17 +43,17 @@ The goal names, are set in the file grobid-trainer/pom.xml (`train_header`, `tra
 The files used for the training are located under `grobid-trainer/resources/dataset/*MODEL*/corpus`, and the evaluation files under `grobid-trainer/resources/dataset/*MODEL*/evaluation`. 
 
 Examples for training the header model: 
-> mvn generate-resources -Ptrain_header -e
+	> mvn generate-resources -Ptrain_header -e
 
 Examples for training the model for names in header: 
-> mvn generate-resources -Ptrain_name-header -e
+	> mvn generate-resources -Ptrain_name_header -e
 
 
 ### Train and evaluation separately
 Go in grobid-trainer/target and run the class TrainerRunner:
 
 Train (genarate the new model):
-> java -Xmx1024m -jar grobid-trainer-`<current version>`.one-jar.jar 0 `<name of the model>` -gH /path/to/grobid-home
+	> java -Xmx1024m -jar grobid-trainer-`<current version>`.one-jar.jar 0 `<name of the model>` -gH /path/to/grobid-home
 
 The training files considered are located under `grobid-trainer/resources/dataset/*MODEL*/corpus`
 
