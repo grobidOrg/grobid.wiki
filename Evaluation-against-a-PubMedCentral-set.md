@@ -21,6 +21,10 @@ The parameters `run` indicates if GROBID has to be executed on all the PDF of th
 
 > mvn compile exec:exec -PPubMedCentralEval -Dpmc=*PATH_TO_PMC/PMC_sample_1943* -Drun=0
 
+It is also possible to use a ratio of evaluation data to be used expressed as a number between 0 and 1 introduced by the parameter `fileRatio`. For instance, if you want to evaluate Grobid against only 10% of the PubMedCentral files, use:
+
+> mvn compile exec:exec -PPubMedCentralEval -Dpmc=*PATH_TO_PMC/PMC_sample_1943* -Drun=0 -DfileRatio=0.1
+
 ### Evaluation results
 
 The evaluation provides precision, recall and f-score for the different fields in the header and bibliographical references (structures of the body arriving soon!). In addition, the scores are also computed at *instance* level, which means at the level of a complete header or complete citation.
